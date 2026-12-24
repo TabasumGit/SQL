@@ -75,3 +75,8 @@ result = my_cursor.fetchall()
 for row in result:
     print(row)
     print(row[0])
+
+#updating records
+my_sql ="UPDATE user1 SET age =35 WHERE name ='Steve'"
+my_cursor.execute(my_sql)
+mydb.commit()
