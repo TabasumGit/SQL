@@ -80,3 +80,29 @@ for row in result:
 my_sql ="UPDATE user1 SET age =35 WHERE name ='Steve'"
 my_cursor.execute(my_sql)
 mydb.commit()
+
+# my_cursor.execute("SELECT * FROM USER1 LIMIT 3")
+# result = my_cursor.fetchall()
+# for row in result:
+#     print(row)
+
+#offset1 means leave first one
+# my_cursor.execute("SELECT * FROM USER1 LIMIT 2 OFFSET 1")
+# result =my_cursor.fetchall()
+# for row in result:
+#     print(row)
+
+#asc order
+my_cursor.execute("select * from user1 order by name ASC")
+result = my_cursor.fetchall()
+print("ASSENDING ORDER")
+for row in result:
+    print(row)
+
+
+my_cursor.execute("select * from user1 order by name DESC")
+result = my_cursor.fetchall()
+print("DESENDING ORDER")
+for row in result:
+    print(row)
+
