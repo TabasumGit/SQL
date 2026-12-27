@@ -217,12 +217,62 @@ for row in result:
 #     print(row)
 
 
-SQL ="""SELECT c.name, o.order_id,o.amount
-FROM Customer c
-RIGHT JOIN Orders o
-ON c.customer_id =o.customer_id
-ORDER BY o.amount DESC"""
-my_cursor.execute(SQL)
+# SQL ="""SELECT c.name, o.order_id,o.amount
+# FROM Customer c
+# RIGHT JOIN Orders o
+# ON c.customer_id =o.customer_id
+# ORDER BY o.amount DESC"""
+# my_cursor.execute(SQL)
+# result = my_cursor.fetchall()
+# for row in result:
+#     print(row)
+
+
+# sql = """
+# UPDATE Customer
+# SET city = %s
+# WHERE customer_id = %s
+# """
+
+# my_cursor.execute(sql, ("Limrick", 3))
+# mydb.commit()
+
+# sql="""SELECT *
+# FROM Orders
+# WHERE amount > (
+#     SELECT AVG(amount)
+#     FROM Orders
+# );"""
+# my_cursor.execute(sql)
+
+# result = my_cursor.fetchall()
+# print('Avg')
+# for row in result:
+#     print(row)
+
+
+# my_cursor.execute("SELECT * FROM Customer")
+
+# result = my_cursor.fetchall()
+
+# for row in result:
+#     print(row)
+
+# Now execute another query
+# my_cursor.execute("SELECT * FROM Orders")
+
+# result = my_cursor.fetchall()
+
+# for row in result:
+#     print(row)
+
+sql = """
+SELECT DISTINCT city
+FROM Customer;
+"""
+
+my_cursor.execute(sql)
 result = my_cursor.fetchall()
+
 for row in result:
     print(row)
